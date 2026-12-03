@@ -1,0 +1,1212 @@
+# NINJA WAY: COMPLETE APP DEVELOPMENT MASTER PROMPT
+
+## 1. PROJECT IDENTITY
+
+**App Name:** NINJA WAY  
+**Previous Name:** NINDO  
+**Latest known cumulative version:** v10.1  
+**Category:** JEE Preparation + Productivity + Gamified Learning  
+**Primary Platform:** Android  
+**Existing Format:** Offline-capable single-file HTML app  
+**Additional Format:** Android Studio project for building an APK  
+**Main Theme:** Naruto-inspired dark ninja interface  
+**Target Users:** JEE Main and JEE Advanced aspirants, with additional Class 12 board-study support.
+
+### MAIN DEVELOPMENT INSTRUCTION
+
+Create or improve an application named **NINJA WAY** that combines JEE preparation, productivity, task management, practice questions, mock tests, performance analytics, study streaks, and a Naruto-inspired progression system.
+
+The application should feel like a complete ninja training environment where studying, completing tasks, and attempting tests contribute to academic progression.
+
+**IMPORTANT:** Preserve all existing features, question banks, user data, XP, ranks, task records, test results, and settings whenever updating the application.
+
+Do not rebuild the application from scratch unnecessarily or remove existing features without explicit instructions.
+
+---
+
+# 2. DESIGN AND VISUAL IDENTITY
+
+## Overall Theme
+
+The application uses a dark Naruto-inspired visual system.
+
+Design characteristics:
+
+- Deep black backgrounds.
+- Dark charcoal panels.
+- Red, orange, and purple accents.
+- Glowing borders and active-tab effects.
+- Ninja-themed icons and rank badges.
+- Anime-inspired backgrounds.
+- Smooth page transitions.
+- Rounded cards.
+- Modern typography.
+- Mobile-first interface.
+- Clearly visible navigation.
+- Responsive layouts.
+
+### Anime Inspirations
+
+Use Naruto-related visual themes where appropriate.
+
+Previously requested examples include:
+
+1. Naruto-themed general interface.
+2. Madara-inspired motivational content on the Home page.
+3. Sukuna background on the Test page.
+4. Itachi-inspired wallpaper.
+5. Peaceful Naruto artwork positioned on the right side.
+
+Anime visuals must not interfere with text readability or touch controls.
+
+Use dark overlays behind backgrounds when necessary.
+
+### Design Rules
+
+- Maintain visual consistency across all pages.
+- Make active navigation buttons clearly distinguishable.
+- Avoid oversized text.
+- Avoid unnecessary empty space.
+- Use a clean layout suitable for an Android phone.
+- Keep buttons touch-friendly.
+- Show loading, empty, and error states.
+- Never leave the user on a blank white screen.
+
+---
+
+# 3. APPLICATION NAVIGATION
+
+The established main pages are:
+
+1. Home
+2. Task
+3. Test
+4. PYQ
+5. Profile
+
+### Important Historical Changes
+
+**Focus Page:** Previously implemented or planned, but later explicitly requested to be removed with all associated features.
+
+**Short Notes Page:** Previously designed, but later explicitly requested to be removed completely.
+
+Therefore, neither Focus nor Short Notes should appear in the current main navigation unless explicitly requested again.
+
+### Navigation Requirements
+
+- Every navigation button must work.
+- Every page must open correctly.
+- Back navigation must work.
+- Switching pages should preserve current data.
+- The active page should be visually highlighted.
+- The mobile layout must remain stable during navigation.
+
+---
+
+# 4. HOME PAGE
+
+The Home page acts as the student's main dashboard.
+
+## Header Layout
+
+**Top-left:**
+- App name: NINJA WAY.
+- User's profile information.
+- Circular profile picture positioned above or near the user's name.
+
+**Top-right:**
+- Motivational text inspired by Madara Uchiha.
+
+## XP AND RANK DISPLAY
+
+Display:
+
+- Current ninja rank.
+- Rank icon or badge.
+- Total XP.
+- XP required to reach the next rank.
+- Progress bar towards the next rank.
+
+### Example
+
+Current Rank: Genin  
+Total XP: 850  
+Next Rank: Chunin  
+Required XP: 1200  
+Remaining XP: 350
+
+The displayed rank must be calculated automatically from the user's total XP.
+
+## Recent Test Performance
+
+Above the task section, display the most recent test performance.
+
+Include:
+
+- Test title.
+- Subject.
+- Score.
+- Maximum marks.
+- Percentage.
+- Percentile, when supported by actual ranking data.
+- Date of the latest attempt.
+
+Do not fabricate percentile values.
+
+## Today's Tasks
+
+Display the user's current pending and completed tasks.
+
+Each task should show:
+
+- Task title.
+- Completion status.
+- Optional subject or chapter.
+- Completion action.
+
+Completing tasks must update XP immediately.
+
+## Additional Dashboard Elements
+
+Include:
+
+- Study streak.
+- Daily progress.
+- Recent activity.
+- Motivational messages.
+- Background artwork recommendation near the bottom, as previously requested.
+
+---
+
+# 5. NINJA WAY RANKING SYSTEM
+
+The application uses nine progression ranks.
+
+| Rank | Minimum Total XP |
+|---|---:|
+| Academic Student | 0 |
+| Genin | 600 |
+| Chunin | 1,200 |
+| A-Rank Chunin | 20,000 |
+| S-Rank Chunin | 35,000 |
+| ANBU | 50,000 |
+| Sannin | 100,000 |
+| Kage | 200,000 |
+| Legendary Kage | 5,000,000 |
+
+## Rank Calculation Rules
+
+1. Total XP determines the current rank.
+2. The rank must update automatically when the required XP is reached.
+3. Rank badges and progress bars should update immediately.
+4. Rank progress must be visible on Home and Profile.
+5. Show the XP required for the next rank.
+6. Do not reset XP when a rank increases.
+7. Preserve earned XP after reloading or restarting the app.
+
+### Example Rank Calculation
+
+If total XP is 45,000:
+
+Current rank: S-Rank Chunin  
+Next rank: ANBU  
+Next requirement: 50,000 XP  
+Remaining: 5,000 XP
+
+If the user reaches Legendary Kage, show that the highest rank has been achieved.
+
+---
+
+# 6. XP REWARD SYSTEM
+
+XP represents academic progression.
+
+Potential XP sources previously discussed:
+
+- Completing tasks.
+- Studying.
+- Attempting tests.
+- Maintaining study streaks.
+- Completing academic activities.
+
+## Confirmed Task XP Rule
+
+**Completing one task awards +200 XP.**
+
+This replaces the earlier idea of a separate Task XP column.
+
+### Task XP Conditions
+
+- A task should award XP only once when completed.
+- Reopening the task must not produce duplicate rewards.
+- A page refresh must not award XP again.
+- The XP history should remain consistent.
+
+### Other XP Sources
+
+Study, test, and streak XP were included in the earlier design, but exact final reward amounts are not established in this prompt.
+
+Preserve any existing configured values in the current application rather than inventing new reward rules.
+
+---
+
+# 7. TASK PAGE
+
+The Task page is a personal study task manager.
+
+## Main Features
+
+- Add Task button.
+- List of existing tasks.
+- Task completion control.
+- Pending and completed states.
+- Task persistence.
+- XP integration.
+
+## Add Task
+
+Allow the user to create a task.
+
+Useful fields:
+
+- Task name.
+- Subject, optional.
+- Chapter, optional.
+- Description, optional.
+- Target date, optional.
+
+The minimum requirement is that a user can add and complete a task easily.
+
+## Task Completion
+
+When a task is completed:
+
+1. Mark the task as completed.
+2. Update its appearance.
+3. Add 200 XP.
+4. Save the completion status.
+5. Update Home and Profile.
+6. Update the rank if a threshold is reached.
+
+## Task Interface
+
+Display pending tasks prominently.
+
+Completed tasks should be visually distinguishable.
+
+Use a background recommendation area as previously requested.
+
+### Critical Rule
+
+Do not create a separate XP column for each task. The reward is controlled by the completion action.
+
+---
+
+# 8. TEST PAGE: NINJA WAY TEST ARENA
+
+## Page Title
+
+**NINJA WAY – TEST ARENA**
+
+The Test page uses a dark Naruto-inspired interface.
+
+Previously requested background:
+
+**Sukuna-themed artwork.**
+
+Ensure that test cards and buttons remain readable over the background.
+
+## Subject Tabs
+
+Include:
+
+1. Mathematics
+2. Physics
+3. Chemistry
+4. Hindi
+5. English
+
+The selected tab should have a glowing highlight.
+
+## Test Cards
+
+Each card should contain:
+
+- Test title.
+- Subject.
+- Chapter.
+- Difficulty.
+- Number of questions.
+- Maximum marks.
+- Duration.
+- Previous score, if attempted.
+- Previous percentage, if available.
+- Attempt button.
+
+### Example
+
+**GRAVITATION TEST**
+
+Subject: Physics  
+Chapter: Gravitation  
+Difficulty: JEE Main → Advanced  
+Questions: 25  
+Maximum Marks: 100  
+Duration: 45 minutes
+
+[Attempt Test]
+
+## TEST ATTEMPT SCREEN
+
+When the user taps Attempt Test:
+
+- Open the actual test-taking interface.
+- Use a landscape-oriented layout resembling an NTA computer-based test.
+- Display questions with four options.
+- Allow the user to select answers.
+- Provide navigation between questions.
+- Show the question number and remaining time.
+- Provide a working Submit button.
+
+### Landscape Requirement
+
+The horizontal NTA-style interface should appear **only while attempting a test**.
+
+The Home, Task, PYQ, Test selection, and Profile pages must retain their normal mobile layouts.
+
+Restore the normal orientation after completing or exiting the test.
+
+## TEST FUNCTIONALITY
+
+The following must work reliably:
+
+- Test starting.
+- Answer selection.
+- Next question.
+- Previous question.
+- Answer persistence during navigation.
+- Timer.
+- Test submission.
+- Result calculation.
+- Result display.
+- Saving test history.
+
+### Previously Reported Problems
+
+Earlier builds had issues where:
+
+- Submit did not work.
+- Results were not displayed.
+- Some buttons did not respond.
+- Some pages did not open.
+
+These must be treated as regression-test requirements.
+
+---
+
+# 9. TEST MARKING SYSTEM
+
+For the established single-correct JEE practice format:
+
+Correct answer: +4 marks  
+Incorrect answer: -1 mark  
+Unattempted question: 0 marks
+
+### Score Formula
+
+Score = 4 × Correct Answers − Incorrect Answers
+
+### Results Page
+
+After submission, display:
+
+- Total questions.
+- Attempted questions.
+- Correct answers.
+- Incorrect answers.
+- Unattempted questions.
+- Total score.
+- Maximum score.
+- Percentage.
+- Time taken.
+- Question-wise review.
+
+Include explanations when available.
+
+Ensure that scoring respects the question type and marking scheme rather than applying negative marking to unsupported formats.
+
+---
+
+# 10. PYQ PAGE: PRACTICE AND ANALYTICS
+
+PYQ is a dedicated practice environment.
+
+**Important:** Although this page is named PYQ, many imported chapter sets are original JEE-style practice questions, not genuine previous-year examination questions.
+
+Do not falsely label original questions as official PYQs.
+
+## PYQ LANDING PAGE
+
+When the user opens PYQ, first display the complete analytics dashboard.
+
+### Dashboard Metrics
+
+- Total questions attempted.
+- Correct answers.
+- Incorrect answers.
+- Unattempted questions, where relevant.
+- Accuracy percentage.
+- Average time per question.
+- Performance trends.
+- Subject-wise performance.
+
+## Analytics Filters
+
+Allow filtering by:
+
+- All subjects.
+- Individual subject.
+- Day.
+- Week.
+- Month.
+- Year.
+
+### Accuracy Formula
+
+Accuracy = Correct Answers / Attempted Answers × 100
+
+Use only answered questions in the accuracy denominator.
+
+## Subject Selection
+
+Subjects:
+
+- Physics.
+- Chemistry.
+- Mathematics.
+- Hindi.
+- English.
+
+Physics, Chemistry, and Mathematics should be organised by JEE chapters.
+
+Hindi and English should be organised using the applicable Class 12 board chapters.
+
+---
+
+# 11. PYQ CHAPTER SELECTION
+
+When a user selects a subject, show the corresponding chapter list.
+
+For example:
+
+Physics → Gravitation  
+Physics → Optics  
+Chemistry → Atomic Structure  
+Mathematics → Parabola
+
+The selected chapter should display its questions.
+
+## Question List
+
+Each question card initially shows approximately its first two lines.
+
+When tapped, open the complete question interface.
+
+## Full Question Screen
+
+Display:
+
+- Question text.
+- Optional question diagram.
+- Four options.
+- Answer selection.
+- Check Answer button.
+- Previous button.
+- Next button.
+- Marked-question state.
+- Solution or explanation.
+
+### Option Highlighting
+
+Use:
+
+- Green underline for the correct option.
+- Red underline for an incorrect selected option.
+- Purple underline for the marked state.
+
+The highlighting should remain visible without obscuring option text.
+
+### Check Answer Button
+
+When tapped:
+
+1. Read the selected response.
+2. Compare with the stored answer key.
+3. Highlight the correct answer.
+4. Highlight an incorrect selection where applicable.
+5. Display the explanation.
+6. Update progress and analytics.
+
+If a question is ungraded because the answer is missing or ambiguous, clearly indicate this and do not award or deduct marks.
+
+### Navigation
+
+Place Previous and Next controls near the Check Answer button.
+
+Question navigation must work properly.
+
+## Important Previous Changes
+
+- Remove the question palette from the PYQ interface.
+- Fix the Check Answer button.
+- Fix correct answers not appearing.
+- Fix questions opening incorrectly.
+
+---
+
+# 12. QUESTION IMPORT SYSTEM
+
+NINJA WAY must support importing practice questions through structured JSON and other supported import workflows.
+
+The app has historically received numerous 100-question and 250-question sets.
+
+## Question Structure
+
+A standard question should support:
+
+- Unique ID.
+- Subject.
+- Chapter.
+- Source question number.
+- Question text.
+- Four options.
+- Correct option index.
+- Explanation.
+- Optional image.
+- Optional source label.
+- Optional section name.
+- Optional year and shift for genuine PYQs.
+- Import identifier to prevent duplicates.
+
+### Example JSON
+
+```json
+{
+  "id": 10001,
+  "seedId": "example_physics_gravitation_001",
+  "sourceNumber": 1,
+  "sourceLabel": "Original JEE Practice Set",
+  "section": "Gravitational Field",
+  "question": "The gravitational force between two masses is proportional to:",
+  "options": [
+    "The product of their masses",
+    "The sum of their masses",
+    "The difference of their masses",
+    "The square of their separation"
+  ],
+  "correctAnswer": 0,
+  "answer": "A. The product of their masses",
+  "solution": "Newton's law gives F = Gm1m2/r^2.",
+  "image": "",
+  "imageName": ""
+}
+```
+
+### Important Format Rules
+
+- `correctAnswer` uses zero-based indexing.
+- 0 means A.
+- 1 means B.
+- 2 means C.
+- 3 means D.
+- Use `null` when an answer cannot be verified.
+- Preserve all four original options.
+- Preserve the question's full wording.
+- Do not invent answer keys.
+- Keep original-practice and genuine-PYQ source labels separate.
+
+---
+
+# 13. QUESTION IMAGES
+
+Support optional image-based questions.
+
+## Image Requirements
+
+- Allow adding photos.
+- Fit images inside the question frame.
+- Preserve aspect ratio.
+- Do not stretch diagrams.
+- Allow a diagram above the question text, aligned toward the left.
+- Support zooming when the diagram is too small.
+
+Store question images appropriately so they remain accessible after reopening the application.
+
+---
+
+# 14. CUMULATIVE PHYSICS QUESTION BANKS
+
+The NINJA WAY project has progressively incorporated large Physics practice sets.
+
+The latest known cumulative release is **v10.1**.
+
+The following chapter imports were established:
+
+| App Version | Physics Chapter | Imported Questions |
+|---|---|---:|
+| v8.2 | Units and Dimensions | 100 |
+| v8.3 | Vectors, stored within Kinematics | 100 |
+| v8.4 | Laws of Motion | 250 |
+| v8.5 | Work, Power and Energy | 250 |
+| v8.6 | Properties of Liquids | 250 |
+| v8.7 | Rotational Motion | 250 |
+| v8.8 | Gravitation | 250 |
+| v8.9 | Thermodynamics | 250 |
+| v9.0 | Kinetic Theory of Gases | 250 |
+| v9.1 | Oscillations and Waves | 250 |
+| v9.2 | Electrostatics | 250 |
+| v9.3 | Current Electricity | 250 |
+| v9.4 | Magnetic Effects of Current and Magnetism | 250 |
+| v9.5 | Electromagnetic Waves | 250 |
+| v9.6 | Electromagnetic Induction and Alternating Currents | 250 |
+| v9.7 | Optics | 250 |
+| v9.8 | Dual Nature of Matter and Radiation | 250 |
+| v9.9 | Atoms and Nuclei | 250 |
+| v10.0 | Electronic Devices | 250 |
+| v10.1 | Experimental Skills | 250 |
+
+**Total across these established imports: 4,700 questions.**
+
+This count represents the listed imported practice banks, not necessarily all questions ever included in the application.
+
+## Additional Earlier Test Resources
+
+Earlier project work included:
+
+- Gravitation test with 25 questions.
+- Work, Power and Energy tests.
+- Parabola practice sets.
+- Parabola JEE Advanced test.
+- Redox oxidation-number practice material.
+
+These were separate test and practice-development activities. Their presence in the current cumulative app should be verified against the actual application data.
+
+---
+
+# 15. OFFICIAL PHYSICS CHAPTER MAPPING
+
+Use the chapter names already established in the NINJA WAY app.
+
+1. Units and Dimensions
+2. Kinematics
+3. Laws of Motion
+4. Work, Energy and Power
+5. Rotational Motion
+6. Gravitation
+7. Properties of Solids and Liquids
+8. Thermodynamics
+9. Kinetic Theory of Gases
+10. Oscillations and Waves
+11. Electrostatics
+12. Current Electricity
+13. Magnetic Effects of Current and Magnetism
+14. Electromagnetic Induction and Alternating Currents
+15. Electromagnetic Waves
+16. Optics
+17. Dual Nature of Matter and Radiation
+18. Atoms and Nuclei
+19. Electronic Devices
+20. Experimental Skills
+
+### Chapter Mapping Rules
+
+- Vectors practice questions were imported into Kinematics.
+- Properties of Liquids practice questions were imported into Properties of Solids and Liquids.
+- Work, Power and Energy maps to Work, Energy and Power.
+- Maintain the application's existing internal chapter identifiers and spelling.
+
+Do not create duplicate chapters merely because an uploaded file uses a slightly different title.
+
+---
+
+# 16. QUESTION BANK PERSISTENCE AND DUPLICATE PREVENTION
+
+Previously imported banks should remain available after each application update.
+
+## Import Rules
+
+1. Determine the correct chapter.
+2. Parse every supplied question.
+3. Verify that all four options are present.
+4. Assign a unique ID.
+5. Generate a stable import identifier.
+6. Check whether that question has already been imported.
+7. Add only missing questions.
+8. Preserve the existing chapter data.
+9. Save the updated data.
+10. Verify that importing again does not create duplicates.
+
+## Critical Requirements
+
+- Never erase earlier question banks during an update.
+- Never overwrite user-added questions.
+- Never erase previous answers or analytics.
+- Never duplicate the same question set on repeated app launches.
+- Maintain cumulative import history.
+
+### Known Answer-Key Exceptions
+
+Some earlier imported questions were deliberately left ungraded when the source did not support a unique answer.
+
+For example:
+
+- In Experimental Skills, one metre-bridge question contained two equivalent correct choices.
+- Previous question sets also contained isolated answer-key issues requiring manual checking.
+
+Retain these exceptions unless they can be corrected reliably.
+
+---
+
+# 17. PROFILE PAGE
+
+The Profile page displays personalisation and progress.
+
+## Profile Information
+
+- Profile picture.
+- User name.
+- Current rank.
+- Rank badge.
+- Total XP.
+- XP required for the next rank.
+- Study streak.
+- Academic performance summary.
+
+## Profile Editing
+
+The user must be able to:
+
+1. Change their profile picture.
+2. Change their display name.
+3. Save the changes.
+4. See the updated information on Home and Profile.
+
+### Picture Requirements
+
+- Circular profile image.
+- Choose or upload a picture.
+- Preview the selected image.
+- Preserve it after page reload.
+- Allow replacing it later.
+
+### Previous Issues to Avoid
+
+Earlier Profile implementations required fixes.
+
+Ensure that updating the name or picture actually saves and that the image appears correctly.
+
+---
+
+# 18. STUDY STREAK SYSTEM
+
+The application uses academic streaks as part of its progression concept.
+
+## Desired Behaviour
+
+Track consecutive days of meaningful academic activity.
+
+Potential qualifying activities:
+
+- Completing study tasks.
+- Attempting tests.
+- Answering practice questions.
+
+Display:
+
+- Current streak.
+- Recent activity.
+- Best streak, where implemented.
+
+Use a consistent definition of an active study day.
+
+Avoid awarding duplicate streak XP when multiple actions happen on the same day.
+
+Preserve the existing streak logic if it is already present.
+
+---
+
+# 19. DATA STORAGE
+
+The existing HTML application uses browser-based persistence, including `localStorage`.
+
+Stored data can include:
+
+- Profile name.
+- Profile picture.
+- XP.
+- Rank progression.
+- Tasks.
+- Completed task records.
+- Test results.
+- Question banks.
+- Question attempts.
+- PYQ analytics.
+- Study streaks.
+- Import flags.
+
+## Persistence Requirements
+
+- Data must survive ordinary page refreshes.
+- Navigation must not reset progress.
+- Importing a new chapter must not overwrite old records.
+- An app upgrade must not silently erase saved information.
+- Stored data must be validated before use.
+
+### Important Android Consideration
+
+An HTML file opened directly in a mobile browser and the same HTML embedded in an Android app may have different storage environments.
+
+Do not assume user data automatically transfers between them.
+
+If switching between these formats, provide an appropriate export/import or migration mechanism.
+
+---
+
+# 20. ANDROID APPLICATION REQUIREMENTS
+
+NINJA WAY is intended for Android phones.
+
+The project has previously been distributed as:
+
+1. Downloadable HTML.
+2. Android Studio project ZIP.
+
+## HTML Version
+
+The HTML app should:
+
+- Open in a compatible browser.
+- Work offline for bundled features.
+- Contain or locally reference required CSS and JavaScript.
+- Preserve its user data.
+- Have functional navigation and buttons.
+
+## Android Version
+
+The Android project should:
+
+- Contain the application interface.
+- Open the bundled HTML through an appropriate WebView or equivalent architecture.
+- Support local persistence.
+- Support profile picture selection.
+- Handle Android back navigation.
+- Support the test-taking landscape interface.
+- Return to the normal layout after tests.
+- Avoid blank screens.
+
+## Device Consideration
+
+The project has also been developed with phone-only workflows in mind.
+
+Therefore, avoid requiring a MacBook for ordinary usage.
+
+A compiled APK should be easy to install and launch on Android after it has been properly built and signed.
+
+An HTML file and an Android Studio ZIP are **not the same as an installable APK**.
+
+---
+
+# 21. PREVIOUS BUGS AND REQUIRED FIXES
+
+The following problems have been reported during earlier NINJA WAY development.
+
+## Navigation
+
+Problem:
+Pages occasionally failed to open.
+
+Required fix:
+Ensure every page-switching control works.
+
+## Blank Screen
+
+Problem:
+The interface sometimes appeared as a completely white page.
+
+Required fix:
+Validate JavaScript startup, asset loading, and navigation rendering.
+
+## Test Submit
+
+Problem:
+Submitting a test sometimes did nothing.
+
+Required fix:
+Ensure submission triggers score calculation and results.
+
+## Missing Results
+
+Problem:
+The test result did not appear after submission.
+
+Required fix:
+Display a complete result screen and save the attempt.
+
+## PYQ Check Answer
+
+Problem:
+Check Answer did not work.
+
+Required fix:
+Validate the selected option and show feedback.
+
+## Correct Answers Not Shown
+
+Problem:
+Correct options were not highlighted or displayed.
+
+Required fix:
+Use the stored answer key to show the correct answer clearly.
+
+## Incompatible JSON
+
+Problem:
+Some externally generated JSON question banks did not work in NINJA WAY.
+
+Required fix:
+Validate imported JSON against the actual application schema instead of assuming arbitrary JSON will be accepted.
+
+## Incorrect Screen Orientation
+
+Problem:
+Landscape orientation appeared in the wrong places.
+
+Required fix:
+Use landscape only during test attempts.
+
+## Profile Saving
+
+Problem:
+Profile name and picture required improvements.
+
+Required fix:
+Implement reliable editing, preview, and persistence.
+
+## Question Duplication
+
+Problem to prevent:
+Repeated seed imports could duplicate questions.
+
+Required fix:
+Use idempotent import logic with stable identifiers.
+
+---
+
+# 22. FEATURES REMOVED FROM THE CURRENT DESIGN
+
+## Removed: Focus Page
+
+Earlier Focus features included:
+
+- Digital-wellbeing monitoring.
+- App usage limits.
+- App blocking.
+- Usage reminders.
+- XP penalties for excessive app use.
+
+The user later explicitly requested that the Focus page and all its features be removed.
+
+Do not restore them without explicit permission.
+
+## Removed: Short Notes Page
+
+Earlier Short Notes concepts included:
+
+- Nested pages.
+- Photos.
+- File attachments.
+- Full-screen photo viewing.
+- Image zoom.
+- Image rotation.
+- Swipe navigation.
+
+The Short Notes page was later explicitly removed.
+
+Do not restore it automatically.
+
+---
+
+# 23. USER EXPERIENCE REQUIREMENTS
+
+NINJA WAY should work like one connected application rather than unrelated pages.
+
+### Example Workflow
+
+1. User opens NINJA WAY.
+2. Home displays their profile, XP, rank, and tasks.
+3. User completes a study task.
+4. The app awards 200 XP.
+5. Home and Profile update.
+6. User opens PYQ.
+7. User chooses Physics.
+8. User chooses Gravitation.
+9. User answers practice questions.
+10. The app records the results and updates analytics.
+11. User opens Test Arena.
+12. User attempts a timed test.
+13. Test interface appears in landscape.
+14. User submits the test.
+15. Results are displayed and saved.
+16. Home shows the latest performance.
+17. Rank progression reflects any legitimately earned XP.
+
+All relevant systems should stay synchronised.
+
+---
+
+# 24. PERFORMANCE AND RELIABILITY
+
+Because NINJA WAY contains thousands of questions, performance is important.
+
+## Requirements
+
+- Keep initial loading efficient.
+- Avoid rendering thousands of question cards at once.
+- Load chapter questions only when needed.
+- Use efficient question navigation.
+- Avoid duplicating large data structures unnecessarily.
+- Save user progress reliably.
+- Handle storage errors gracefully.
+- Keep scrolling smooth.
+- Maintain responsiveness on Android devices.
+
+## Data Safety
+
+Before introducing significant storage changes:
+
+- Preserve previous data formats where possible.
+- Add migration logic if necessary.
+- Test using existing saved user data.
+- Avoid destructive resets.
+- Provide export and backup functionality when practical.
+
+---
+
+# 25. CODE QUALITY REQUIREMENTS
+
+When updating NINJA WAY:
+
+1. Start from the latest complete version.
+2. Preserve all existing pages.
+3. Preserve previously imported questions.
+4. Preserve user data.
+5. Keep internal data formats consistent.
+6. Validate all new questions.
+7. Independently check answer keys.
+8. Add explanations when verified.
+9. Avoid duplicate imports.
+10. Check JavaScript syntax.
+11. Test page navigation.
+12. Test task completion and XP.
+13. Test PYQ checking and highlighting.
+14. Test test submission and results.
+15. Test profile editing.
+16. Test mobile responsiveness.
+17. Test application startup.
+18. Test that the updated file opens offline.
+
+Never claim a feature or test passes unless it has actually been verified.
+
+---
+
+# 26. REQUIRED DOWNLOADABLE OUTPUTS
+
+For future NINJA WAY updates, produce:
+
+## A. Updated HTML File
+
+A complete, usable NINJA WAY HTML application containing the new changes.
+
+Example naming convention:
+
+`NINJA_WAY_v10_2_UPDATED.html`
+
+## B. Android Studio Project
+
+Where appropriate, provide an updated Android Studio ZIP containing the same current application.
+
+## C. APK
+
+If a compiled Android APK is specifically requested, provide one only after actually building it.
+
+Do not rename an HTML file or ZIP as APK.
+
+## D. Change Summary
+
+Every update should state:
+
+- Version.
+- Chapter or feature added.
+- Number of questions imported.
+- Whether answer keys are verified.
+- Any ungraded or ambiguous questions.
+- Important bug fixes.
+- Whether existing data and banks are preserved.
+- Which tests were successfully performed.
+
+---
+
+# 27. DEVELOPMENT PRIORITIES
+
+Prioritise development in this order:
+
+**Priority 1: Reliability**
+
+Navigation, startup, button functionality, data persistence, and crash prevention.
+
+**Priority 2: Question Practice**
+
+Correct chapter mapping, working MCQs, reliable answers, explanations, and analytics.
+
+**Priority 3: Test Arena**
+
+Stable attempts, timer, scoring, submission, and results.
+
+**Priority 4: Progression System**
+
+XP, ranks, tasks, and streaks.
+
+**Priority 5: Visual Quality**
+
+Naruto-inspired backgrounds, badges, animation, and polished layouts.
+
+Avoid sacrificing functionality for visual effects.
+
+---
+
+# 28. FINAL VISION
+
+NINJA WAY should become a complete personal study environment where:
+
+- Students organise academic tasks.
+- Students solve JEE-level practice questions.
+- Students review their performance.
+- Students attempt timed mock tests.
+- Students maintain consistency.
+- Students progress through ninja ranks.
+- Students earn XP through genuine academic activity.
+- Students access all important features through a fast, intuitive Android interface.
+
+The design should combine the atmosphere of a ninja training system with the reliability of an educational application.
+
+The experience should be motivating without being distracting.
+
+**Core Philosophy:**
+
+DISCIPLINE → PRACTICE → PROGRESS → MASTERY
+
+**App Name: NINJA WAY**
+
+**Final Development Instruction:**
+
+Continue development from the most recent verified NINJA WAY release, preserve cumulative question banks and existing user progress, implement requested changes without unrelated alterations, and deliver a tested, usable updated application.

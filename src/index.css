@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Cinzel', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --nw-bg: #08090D;
+    --nw-surface: #10121A;
+    --nw-surface-elevated: #141624;
+    --nw-scrollbar-hover: #EA580C;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--nw-bg);
+    color: #F1F5F9;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    transition: background-color 0.25s ease;
+  }
+
+  html:fullscreen,
+  html:-webkit-full-screen {
+    width: 100%;
+    height: 100%;
+    background-color: var(--nw-bg);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  html:fullscreen body,
+  html:-webkit-full-screen body {
+    min-height: 100dvh;
+    width: 100%;
+    background-color: var(--nw-bg);
+    overscroll-behavior-y: contain;
+  }
+}
+
+/* Dynamic Interface Colour Presets */
+:root[data-interface-theme="ember"] {
+  --nw-bg: #08090D;
+  --nw-surface: #10121A;
+  --nw-surface-elevated: #141624;
+  --nw-scrollbar-hover: #EA580C;
+}
+
+:root[data-interface-theme="lightning"] {
+  --nw-bg: #060B12;
+  --nw-surface: #0D1522;
+  --nw-surface-elevated: #111D2E;
+  --nw-scrollbar-hover: #06B6D4;
+  --color-orange-200: #A5F3FC;
+  --color-orange-300: #67E8F9;
+  --color-orange-400: #22D3EE;
+  --color-orange-500: #06B6D4;
+  --color-orange-600: #0891B2;
+  --color-orange-700: #0E7490;
+  --color-orange-800: #155E75;
+  --color-orange-950: #083344;
+}
+
+:root[data-interface-theme="rinnegan"] {
+  --nw-bg: #090712;
+  --nw-surface: #120F20;
+  --nw-surface-elevated: #19142B;
+  --nw-scrollbar-hover: #A855F7;
+  --color-orange-200: #E9D5FF;
+  --color-orange-300: #D8B4FE;
+  --color-orange-400: #C084FC;
+  --color-orange-500: #A855F7;
+  --color-orange-600: #9333EA;
+  --color-orange-700: #7E22CE;
+  --color-orange-800: #6B21A8;
+  --color-orange-950: #3B0764;
+}
+
+:root[data-interface-theme="akatsuki"] {
+  --nw-bg: #0B070A;
+  --nw-surface: #150D12;
+  --nw-surface-elevated: #1E1219;
+  --nw-scrollbar-hover: #F43F5E;
+  --color-orange-200: #FECDD3;
+  --color-orange-300: #FDA4AF;
+  --color-orange-400: #FB7185;
+  --color-orange-500: #F43F5E;
+  --color-orange-600: #E11D48;
+  --color-orange-700: #BE123C;
+  --color-orange-800: #9F1239;
+  --color-orange-950: #4C0519;
+}
+
+:root[data-interface-theme="forest"] {
+  --nw-bg: #060D0A;
+  --nw-surface: #0D1914;
+  --nw-surface-elevated: #12241C;
+  --nw-scrollbar-hover: #10B981;
+  --color-orange-200: #A7F3D0;
+  --color-orange-300: #6EE7B7;
+  --color-orange-400: #34D399;
+  --color-orange-500: #10B981;
+  --color-orange-600: #059669;
+  --color-orange-700: #047857;
+  --color-orange-800: #065F46;
+  --color-orange-950: #022C22;
+}
+
+:root[data-interface-theme="gold"] {
+  --nw-bg: #0B0A06;
+  --nw-surface: #16140C;
+  --nw-surface-elevated: #1F1B10;
+  --nw-scrollbar-hover: #F59E0B;
+  --color-orange-200: #FDE68A;
+  --color-orange-300: #FCD34D;
+  --color-orange-400: #FBBF24;
+  --color-orange-500: #F59E0B;
+  --color-orange-600: #D97706;
+  --color-orange-700: #B45309;
+  --color-orange-800: #92400E;
+  --color-orange-950: #451A03;
+}
+
+/* Harmonize dark containers when a non-default interface color is chosen */
+:root[data-interface-theme]:not([data-interface-theme="ember"]) [data-app-shell] {
+  background-color: var(--nw-bg);
+}
+
+:root[data-interface-theme]:not([data-interface-theme="ember"]) [data-app-shell] .bg-\[\#10121A\],
+:root[data-interface-theme]:not([data-interface-theme="ember"]) [data-app-shell] .bg-\[\#11131E\],
+:root[data-interface-theme]:not([data-interface-theme="ember"]) [data-app-shell] .bg-\[\#12141F\] {
+  background-color: var(--nw-surface);
+}
+
+:root[data-interface-theme]:not([data-interface-theme="ember"]) [data-app-shell] .bg-\[\#141624\],
+:root[data-interface-theme]:not([data-interface-theme="ember"]) [data-app-shell] .bg-\[\#141622\] {
+  background-color: var(--nw-surface-elevated);
+}
+
+:root[data-interface-theme]:not([data-interface-theme="ember"]) [data-app-shell] .to-red-600 {
+  --tw-gradient-to: var(--color-orange-700);
+}
+
+.font-ninja {
+  font-family: 'Cinzel', serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar for ninja dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--nw-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232635;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nw-scrollbar-hover);
+}
+
+/* Subtle glowing shadows */
+.glow-orange {
+  box-shadow: 0 0 25px -5px rgba(234, 88, 12, 0.25);
+}
+
+.glow-purple {
+  box-shadow: 0 0 25px -5px rgba(168, 85, 247, 0.25);
+}
+
+.glow-red {
+  box-shadow: 0 0 25px -5px rgba(239, 68, 68, 0.25);
+}

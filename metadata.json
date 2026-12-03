@@ -1,0 +1,6 @@
+{
+  "name": "NINJA WAY",
+  "description": "Dark Naruto-themed JEE Main & Advanced prep, productivity manager, NTA test simulator, and gamified ninja progression system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
